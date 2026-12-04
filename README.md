@@ -6,7 +6,14 @@ L'utilisateur colle un texte et mène l'enquête. Un **expert** (l'IA Gemini) re
 
 > Notre outil ne rend pas la justice à votre place : il fait de vous un enquêteur.
 
-**Design** : le module reprend l'identité visuelle du projet du sujet national (thème sombre « océan », polices Host Grotesk, Geist et Geist Mono, cartes à filet fin, boutons clairs, pilules), pour s'y intégrer sans rupture.
+## Liens
+
+| | Lien |
+|---|---|
+| **Ce module (défi « Info ou intox ? »)** | https://info-ou-intox.vercel.app |
+| **Projet du sujet national (Écume)** | https://ecume.siraj-ai.com/ |
+
+**Design** : le module reprend l'identité visuelle du [projet du sujet national](https://ecume.siraj-ai.com/) (thème sombre « océan », polices Host Grotesk, Geist et Geist Mono, cartes à filet fin, boutons clairs, pilules), pour s'y intégrer sans rupture.
 
 **Parcours** : à chaque arrivée, la page « Les règles de l'audience » explique le module en mots simples (personnages, déroulement, ce que regarde le juge, les trois verdicts, la balance, le grade d'enquêteur). Le bouton « Commencez à présenter votre information » ouvre l'accueil : zone de texte et trois dossiers de démonstration en français (041 *information fiable*, 042 *information trompeuse*, 043 *cas difficile à vérifier*). Le bouton « 📜 Revoir les règles », dans l'en-tête, rouvre l'explication à toute étape, sans perdre l'enquête en cours.
 
