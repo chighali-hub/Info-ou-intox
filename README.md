@@ -30,6 +30,8 @@ npm test   # 15 cas (dont 041 à 046) × 2 modes, cohérence et absence de jargo
 
 ## Déploiement sur Vercel
 
+**Lien public (production)** : https://info-ou-intox.vercel.app
+
 Le workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) déploie le module en production **à chaque push sur `main`** (relance manuelle possible depuis l'onglet *Actions*) :
 
 1. **Contrôle qualité** : `npm ci`, `npm run lint`, `npm test`. Si une étape échoue, rien n'est déployé.

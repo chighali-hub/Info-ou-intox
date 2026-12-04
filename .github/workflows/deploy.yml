@@ -45,10 +45,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Installer Node.js ${{ env.NODE_VERSION }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -82,10 +84,12 @@ jobs:
           exit "$missing"
 
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Installer Node.js ${{ env.NODE_VERSION }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -127,8 +131,13 @@ jobs:
             [ "$status" = "200" ] && break
             sleep 6
           done
-          if [ "$status" = "401" ] || [ "$status" = "403" ]; then
-            echo "::warning title=Site protégé::$target répond $status : la protection des déploiements Vercel est active sur cette URL. Définissez la variable PRODUCTION_URL avec le lien public du projet."
+          # 401, 403 ou redirection 3xx (vers la connexion Vercel) : la Deployment Protection est active.
+          if [ "$status" = "401" ] || [ "$status" = "403" ] || [ "${status#3}" != "$status" ]; then
+            if [ -n "$PRODUCTION_URL" ]; then
+              echo "::error title=Lien public inaccessible::$target répond $status : le lien public doit être accessible sans connexion (Vercel → Settings → Deployment Protection)."
+              exit 1
+            fi
+            echo "::warning title=Site protégé::$target répond $status (protection des déploiements Vercel). Définissez la variable PRODUCTION_URL avec le lien public du projet pour le vérifier."
             exit 0
           fi
           if [ "$status" != "200" ]; then
