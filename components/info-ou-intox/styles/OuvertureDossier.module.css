@@ -1,0 +1,233 @@
+/* Ouverture du dossier : carte d'en-tête dégradée (comme les en-têtes de page du projet). */
+
+.screen {
+  display: grid;
+  gap: 8px;
+}
+
+.desk {
+  padding-top: 4px;
+}
+
+/* Carte dégradée « océan », lignes de houle en filigrane */
+.folder {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--ioi-hero-line);
+  border-radius: var(--ioi-radius-xl);
+  background: var(--ioi-hero-gradient);
+  box-shadow: var(--ioi-shadow-lift);
+}
+
+.folder::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 40%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='420' viewBox='0 0 720 420' fill='none' stroke='%2383cabc' stroke-opacity='0.13' stroke-width='1.2'%3E%3Cpath d='M0 300C120 230 220 360 360 280S600 160 720 220'/%3E%3Cpath d='M0 260C120 190 220 320 360 240S600 120 720 180'/%3E%3Cpath d='M0 220C120 150 220 280 360 200S600 80 720 140'/%3E%3Cpath d='M0 180C120 110 220 240 360 160S600 40 720 100'/%3E%3Cpath d='M0 140C120 70 220 200 360 120S600 0 720 60'/%3E%3Cpath d='M0 340C120 270 220 400 360 320S600 200 720 260'/%3E%3Cpath d='M0 380C120 310 220 440 360 360S600 240 720 300'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: cover;
+  pointer-events: none;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 4px 12px;
+  border: 1px solid var(--ioi-hero-line);
+  border-radius: 100px;
+  font-family: var(--ioi-mono);
+  font-size: 0.75rem;
+  color: #a0d8c9;
+  background: rgba(6, 18, 24, 0.35);
+}
+
+.document {
+  position: relative;
+  animation: docIn 700ms var(--ioi-ease) 250ms both;
+}
+
+@keyframes docIn {
+  from {
+    opacity: 0.3;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.stampSlot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+}
+
+.docHead {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.docTitle {
+  font-family: var(--ioi-ui);
+  font-size: clamp(2.1rem, 1.3rem + 3vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--ioi-ink-strong);
+}
+
+/* Les trois mentions de l'affaire : bandeau à trois cases (comme les étapes 01/02/03) */
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 8px 0 0;
+  border: 1px solid var(--ioi-hero-line);
+  border-radius: var(--ioi-radius-lg);
+  background: rgba(6, 18, 24, 0.3);
+  overflow: hidden;
+}
+
+.meta div {
+  min-width: 0;
+  padding: 14px 18px;
+  border-left: 1px solid var(--ioi-hero-line);
+}
+
+.meta div:first-child {
+  border-left: 0;
+}
+
+.meta dt {
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a0d8c9;
+}
+
+.meta dd {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 450;
+  color: var(--ioi-ink);
+}
+
+/* Déposition du suspect : carte intérieure */
+.statement {
+  display: grid;
+  gap: 10px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid var(--ioi-rule);
+  border-radius: var(--ioi-radius-lg);
+  background: rgba(6, 18, 24, 0.55);
+}
+
+.statementLabel {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 550;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ioi-accent);
+}
+
+.typed {
+  margin: 0;
+  font-family: var(--ioi-suspect);
+  font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.15rem);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ioi-ink);
+}
+
+.typed[data-arabic] {
+  font-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+  line-height: 2;
+}
+
+/* Panneau de couverture qui s'efface à l'ouverture */
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: inherit;
+  background: var(--ioi-hero-gradient);
+  color: var(--ioi-ink-strong);
+  pointer-events: none;
+  animation: coverOpen 1s var(--ioi-ease) 150ms both;
+}
+
+.coverLabel {
+  font-size: 0.75rem;
+  font-weight: 550;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ioi-accent);
+}
+
+.coverNumber {
+  font-family: var(--ioi-ui);
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+@keyframes coverOpen {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px);
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 720px) {
+  .meta {
+    grid-template-columns: 1fr;
+  }
+
+  .meta div {
+    border-left: 0;
+    border-top: 1px solid var(--ioi-hero-line);
+  }
+
+  .meta div:first-child {
+    border-top: 0;
+  }
+
+  .stampSlot {
+    position: static;
+    display: flex;
+    justify-content: flex-start;
+    margin: 0 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .document {
+    animation: none;
+  }
+
+  .cover {
+    display: none;
+  }
+}

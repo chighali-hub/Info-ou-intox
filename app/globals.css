@@ -1,0 +1,11 @@
+/*
+ * Styles de l'application de DÉMONSTRATION uniquement.
+ * Le module (components/info-ou-intox) n'en dépend pas : il est 100 % scopé.
+ */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #061218;
+  color-scheme: dark;
+}

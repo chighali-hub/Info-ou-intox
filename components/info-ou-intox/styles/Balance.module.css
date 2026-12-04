@@ -1,0 +1,220 @@
+.figure {
+  margin: 0;
+  width: 100%;
+  max-width: 520px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.shadow {
+  fill: rgba(0, 0, 0, 0.35);
+}
+
+.base {
+  fill: #1c3139;
+  stroke: var(--ioi-rule-strong);
+  stroke-width: 1.5;
+}
+
+.pillar {
+  fill: #2c4a53;
+  stroke: var(--ioi-rule-strong);
+  stroke-width: 1;
+}
+
+.beamBar {
+  fill: var(--ioi-ink-2);
+}
+
+.beamEnd,
+.hook {
+  fill: var(--ioi-canvas);
+  stroke: var(--ioi-ink-2);
+  stroke-width: 2.5;
+}
+
+.pivot {
+  fill: var(--ioi-accent);
+  stroke: var(--ioi-canvas);
+  stroke-width: 3;
+}
+
+.pivotDot {
+  fill: var(--ioi-canvas);
+}
+
+.chain {
+  fill: none;
+  stroke: var(--ioi-ink-4);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 2;
+}
+
+.bowl {
+  stroke: var(--ioi-red);
+  stroke-width: 2;
+  fill: rgba(255, 112, 94, 0.16);
+}
+
+.bowl[data-tone="green"] {
+  stroke: var(--ioi-green);
+  fill: rgba(116, 220, 170, 0.15);
+}
+
+.sheet {
+  fill: var(--ioi-card-raised);
+  stroke: var(--ioi-ink-4);
+  stroke-width: 1;
+}
+
+.percent {
+  font-family: var(--ioi-mono);
+  font-size: 22px;
+  font-weight: 600;
+  fill: var(--ioi-red);
+}
+
+.percent[data-tone="green"] {
+  fill: var(--ioi-green);
+}
+
+/* --- Animation : oscillation amortie puis stabilisation à l'angle θ --- */
+.beam,
+.pan {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.beam {
+  transform: rotate(var(--ioi-angle));
+  animation: swing 2.8s cubic-bezier(0.37, 0, 0.3, 1) 0.25s both;
+}
+
+/* Les plateaux restent verticaux : rotation inverse synchronisée */
+.pan {
+  transform: rotate(calc(var(--ioi-angle) * -1));
+  animation: counterSwing 2.8s cubic-bezier(0.37, 0, 0.3, 1) 0.25s both;
+}
+
+@keyframes swing {
+  0% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(calc(var(--ioi-angle) * -0.45 - 6deg));
+  }
+  38% {
+    transform: rotate(calc(var(--ioi-angle) * 1.35 + 3deg));
+  }
+  58% {
+    transform: rotate(calc(var(--ioi-angle) * 0.8 - 1.5deg));
+  }
+  78% {
+    transform: rotate(calc(var(--ioi-angle) * 1.08 + 0.6deg));
+  }
+  100% {
+    transform: rotate(var(--ioi-angle));
+  }
+}
+
+@keyframes counterSwing {
+  0% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(calc(var(--ioi-angle) * 0.45 + 6deg));
+  }
+  38% {
+    transform: rotate(calc(var(--ioi-angle) * -1.35 - 3deg));
+  }
+  58% {
+    transform: rotate(calc(var(--ioi-angle) * -0.8 + 1.5deg));
+  }
+  78% {
+    transform: rotate(calc(var(--ioi-angle) * -1.08 - 0.6deg));
+  }
+  100% {
+    transform: rotate(calc(var(--ioi-angle) * -1));
+  }
+}
+
+/* Preuves insuffisantes : oscillation légère et continue autour de l'horizontale */
+.svg[data-uncertain] .beam {
+  animation:
+    swing 2.8s cubic-bezier(0.37, 0, 0.3, 1) 0.25s both,
+    wobble 2.6s ease-in-out 3.05s infinite alternate;
+}
+
+.svg[data-uncertain] .pan {
+  animation:
+    counterSwing 2.8s cubic-bezier(0.37, 0, 0.3, 1) 0.25s both,
+    counterWobble 2.6s ease-in-out 3.05s infinite alternate;
+}
+
+@keyframes wobble {
+  from {
+    transform: rotate(calc(var(--ioi-angle) - 2.5deg));
+  }
+  to {
+    transform: rotate(calc(var(--ioi-angle) + 2.5deg));
+  }
+}
+
+@keyframes counterWobble {
+  from {
+    transform: rotate(calc(var(--ioi-angle) * -1 + 2.5deg));
+  }
+  to {
+    transform: rotate(calc(var(--ioi-angle) * -1 - 2.5deg));
+  }
+}
+
+/* Légende lisible (y compris sur mobile) */
+.legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ioi-red);
+}
+
+.legendItem[data-tone="green"] {
+  color: var(--ioi-green);
+}
+
+.legendItem strong {
+  font-family: var(--ioi-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.legendSwatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam,
+  .pan,
+  .svg[data-uncertain] .beam,
+  .svg[data-uncertain] .pan {
+    animation: none;
+  }
+}

@@ -1,0 +1,292 @@
+/*
+ * Jetons de design du module « Info ou Intox ? »
+ * Identité visuelle alignée sur le projet du sujet national (thème sombre « océan »,
+ * Host Grotesk / Geist / Geist Mono, cartes à filet fin, boutons à rayon 8 px).
+ * Toutes les variables sont déclarées SOUS la classe racine .root :
+ * aucun style global, aucune fuite vers le reste de l'application.
+ * Contrastes vérifiés WCAG AA sur le fond des cartes (#0c1c22).
+ */
+
+.root {
+  /* Surfaces */
+  --ioi-canvas: #061218;
+  --ioi-paper: #061218;          /* fond de page */
+  --ioi-paper-deep: #12262b;     /* surfaces en creux */
+  --ioi-card: #0c1c22;           /* cartes */
+  --ioi-card-raised: #10242b;    /* cartes au survol */
+  --ioi-card-gradient: linear-gradient(155deg, rgba(18, 36, 43, 0.45), rgba(0, 0, 0, 0) 60%);
+  --ioi-hero-gradient:
+    radial-gradient(at 85% 0, rgba(38, 125, 107, 0.22), rgba(0, 0, 0, 0) 65%),
+    linear-gradient(115deg, #0c2834, #103e43);
+  --ioi-hero-line: rgba(131, 202, 188, 0.19);
+
+  /* Texte */
+  --ioi-ink: #eef7f6;            /* 16,0:1 sur carte */
+  --ioi-ink-strong: #effbf8;
+  --ioi-ink-2: #bed5dc;          /* 11,4:1 */
+  --ioi-ink-3: #a2bdc3;          /* 8,8:1 */
+  --ioi-ink-4: #93b0b8;          /* 7,6:1 ; 5,1:1 sur le dégradé le plus clair */
+  --ioi-on-light: #061218;       /* texte sur bouton clair */
+
+  /* Filets */
+  --ioi-rule: #243a42;
+  --ioi-rule-strong: #395760;
+
+  /* Accents « océan » */
+  --ioi-accent: #95e4d6;         /* surtitres, numéros, liens */
+  --ioi-accent-soft: rgba(149, 228, 214, 0.1);
+  --ioi-sky: #7cc0dc;            /* seconde ligne des grands titres */
+  --ioi-teal: #1b767e;           /* bordure de focus des champs */
+  --ioi-ring: rgba(27, 118, 126, 0.45);
+  --ioi-blue: #95e4d6;           /* focus clavier */
+
+  /* Accents narratifs (lisibles sur fond sombre) */
+  --ioi-red: #ff8a7a;            /* 7,6:1 — contre l'information / coupable */
+  --ioi-red-bg: rgba(255, 112, 94, 0.12);
+  --ioi-red-line: rgba(255, 138, 122, 0.45);
+  --ioi-green: #74dcaa;          /* 10,4:1 — en faveur / non coupable */
+  --ioi-green-bg: rgba(116, 220, 170, 0.11);
+  --ioi-green-line: rgba(116, 220, 170, 0.42);
+  --ioi-amber: #f2c46d;          /* 10,7:1 — incertain */
+  --ioi-amber-bg: rgba(242, 196, 109, 0.11);
+  --ioi-amber-line: rgba(242, 196, 109, 0.42);
+
+  /* Surlignage */
+  --ioi-mark-red: rgba(255, 120, 104, 0.24);
+  --ioi-mark-green: rgba(116, 220, 170, 0.22);
+
+  /* Typographie (variables posées par next/font) */
+  --ioi-display: var(--ioi-font-display), var(--ioi-font-arabic), system-ui, sans-serif;
+  --ioi-serif: var(--ioi-display);
+  --ioi-sans: var(--ioi-font-display), var(--ioi-font-arabic), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ioi-ui: var(--ioi-font-ui), system-ui, sans-serif;
+  --ioi-mono: var(--ioi-font-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Texte du suspect : même famille, repli arabe par glyphe (IBM Plex Sans Arabic). */
+  --ioi-suspect: var(--ioi-font-display), var(--ioi-font-arabic), system-ui, "Geeza Pro", "Arial", sans-serif;
+
+  /* Rythme */
+  --ioi-radius: 8px;
+  --ioi-radius-md: 15px;
+  --ioi-radius-lg: 20px;
+  --ioi-radius-xl: 22px;
+  --ioi-shadow-paper: 0 1px 2px rgba(2, 4, 8, 0.5);
+  --ioi-shadow-lift: 0 18px 44px -16px rgba(2, 4, 8, 0.8);
+  --ioi-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  color: var(--ioi-ink);
+  font-family: var(--ioi-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color-scheme: dark;
+  background-color: var(--ioi-canvas);
+  background-image:
+    radial-gradient(ellipse 70% 40% at 85% -5%, rgba(38, 125, 107, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 35% at 0% 0%, rgba(16, 71, 84, 0.18), transparent 70%);
+  background-repeat: no-repeat;
+  caret-color: var(--ioi-accent);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root ::selection {
+  color: var(--ioi-on-light);
+  background: var(--ioi-accent);
+}
+
+/* Focus clavier toujours visible */
+.root :focus-visible {
+  outline: 2px solid var(--ioi-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Classes partagées                                                   */
+/* ------------------------------------------------------------------ */
+
+.container {
+  width: 100%;
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 64px);
+}
+
+/* Surtitre : petites capitales espacées, couleur d'accent */
+.eyebrow {
+  margin: 0;
+  font-family: var(--ioi-sans);
+  font-size: 0.75rem;
+  font-weight: 550;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ioi-accent);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--ioi-display);
+  font-weight: 450;
+  font-size: clamp(2rem, 1.25rem + 2.4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  color: var(--ioi-ink);
+}
+
+/* Les titres d'écran reçoivent le focus par programme (lecteurs d'écran) :
+   ce ne sont pas des éléments interactifs, ils n'affichent donc pas de cadre. */
+.root [data-screen-title]:focus,
+.root [data-screen-title]:focus-visible {
+  outline: none;
+}
+
+.sectionTitle {
+  margin: 0 0 14px;
+  font-family: var(--ioi-display);
+  font-weight: 500;
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  margin: 0;
+  max-width: 64ch;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  line-height: 1.7;
+  color: var(--ioi-ink-3);
+}
+
+.mono {
+  font-family: var(--ioi-mono);
+  letter-spacing: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Boutons : principal clair, secondaire à filet (rayon 8 px, hauteur 48 px) */
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: var(--ioi-radius);
+  font-family: var(--ioi-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ioi-ease),
+    border-color 150ms var(--ioi-ease),
+    color 150ms var(--ioi-ease),
+    transform 150ms var(--ioi-ease);
+}
+
+.btnPrimary {
+  border: 0;
+  color: var(--ioi-on-light);
+  background: var(--ioi-ink);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.btnPrimary:active:not(:disabled),
+.btnSecondary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btnSecondary {
+  border: 1px solid var(--ioi-rule-strong);
+  color: var(--ioi-ink);
+  background: transparent;
+}
+
+.btnSecondary:hover:not(:disabled) {
+  border-color: #4d6f79;
+  background: rgba(238, 247, 246, 0.04);
+}
+
+.btnPrimary:disabled,
+.btnSecondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.btnLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 0;
+  background: none;
+  font-family: var(--ioi-sans);
+  font-size: 0.9375rem;
+  font-weight: 450;
+  color: var(--ioi-accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(149, 228, 214, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+.btnLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+
+/* Carte générique (filet fin, léger dégradé) */
+.sheet {
+  position: relative;
+  border: 1px solid var(--ioi-rule);
+  border-radius: var(--ioi-radius-lg);
+  background-color: var(--ioi-card);
+  background-image: var(--ioi-card-gradient);
+  box-shadow: var(--ioi-shadow-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btnPrimary,
+  .btnSecondary {
+    transition: none;
+  }
+}

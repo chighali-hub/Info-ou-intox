@@ -1,0 +1,116 @@
+/* Progression du parcours : pilules à filet, l'étape en cours est pleine (comme les filtres du projet). */
+
+.nav {
+  padding: 4px 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  font-size: 0.8125rem;
+  color: var(--ioi-ink-3);
+}
+
+.item > .index,
+.item > .label {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Pilule : numéro + libellé */
+.item {
+  padding: 0;
+}
+
+.index {
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px 0 12px;
+  border: 1px solid var(--ioi-rule);
+  border-radius: 100px 0 0 100px;
+  border-right: 0;
+  font-family: var(--ioi-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ioi-ink-4);
+}
+
+.label {
+  height: 34px;
+  padding: 0 14px 0 4px;
+  border: 1px solid var(--ioi-rule);
+  border-left: 0;
+  border-radius: 0 100px 100px 0;
+}
+
+.item[data-state="done"] {
+  color: var(--ioi-ink-2);
+}
+
+.item[data-state="done"] .index {
+  color: var(--ioi-accent);
+}
+
+.item[data-state="current"] {
+  color: var(--ioi-on-light);
+  font-weight: 500;
+}
+
+.item[data-state="current"] .index,
+.item[data-state="current"] .label {
+  border-color: var(--ioi-ink);
+  color: var(--ioi-on-light);
+  background: var(--ioi-ink);
+}
+
+.sep {
+  margin: 0 6px;
+  color: var(--ioi-rule-strong);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .item:not([data-state="current"]) .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .item:not([data-state="current"]) .index {
+    padding: 0 10px;
+    border-right: 1px solid var(--ioi-rule);
+    border-radius: 100px;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,164 @@
+/* Structure générale du module : en-tête (barre façon navigation du projet), zone d'écran, transitions. */
+
+.masthead {
+  position: relative;
+  border-bottom: 1px solid rgba(238, 247, 246, 0.06);
+  background: linear-gradient(to bottom, rgba(6, 18, 24, 0.92), rgba(6, 18, 24, 0.6));
+}
+
+.mastheadInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  min-height: 68px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.logo {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: var(--ioi-ink-strong);
+}
+
+.brandName {
+  margin: 0;
+  font-family: var(--ioi-ui);
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  color: var(--ioi-ink-strong);
+}
+
+.brandOu {
+  font-weight: 450;
+  color: var(--ioi-sky);
+}
+
+.brandMark {
+  color: var(--ioi-accent);
+}
+
+.brandSub {
+  margin: 0 0 0 6px;
+  padding-left: 14px;
+  border-left: 1px solid var(--ioi-rule);
+  font-size: 0.875rem;
+  color: var(--ioi-ink-3);
+  white-space: nowrap;
+}
+
+.mastheadSide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 22px;
+}
+
+.mastheadMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ioi-ink-2);
+}
+
+.metaDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ioi-accent);
+  box-shadow: 0 0 0 3px rgba(149, 228, 214, 0.15);
+}
+
+/* Bouton pilule clair, comme l'action principale de la barre du projet */
+.rulesButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 100px;
+  font-family: var(--ioi-ui);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #0d2e38;
+  background: var(--ioi-ink-strong);
+  box-shadow: 0 0 0 3px rgba(88, 172, 209, 0);
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ioi-ease),
+    box-shadow 150ms var(--ioi-ease);
+}
+
+.rulesButton:hover {
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(88, 172, 209, 0.35);
+}
+
+.main {
+  padding-top: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(56px, 8vw, 110px);
+}
+
+.screen {
+  animation: screenIn 520ms var(--ioi-ease) both;
+}
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .brandSub {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .mastheadMeta {
+    display: none;
+  }
+
+  .brandName {
+    font-size: 1.25rem;
+  }
+
+  .rulesButton {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen {
+    animation: none;
+  }
+
+  .rulesButton {
+    transition: none;
+  }
+}

@@ -1,0 +1,196 @@
+.screen {
+  display: grid;
+  gap: clamp(22px, 3vw, 34px);
+}
+
+.head {
+  display: grid;
+  gap: 12px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: clamp(18px, 3vw, 28px);
+  align-items: start;
+}
+
+.document {
+  position: sticky;
+  top: 16px;
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.docHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ioi-rule);
+}
+
+.docTitle {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 550;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ioi-accent);
+}
+
+.language {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ioi-ink-3);
+}
+
+.language strong {
+  color: var(--ioi-ink-2);
+}
+
+/* Légende d'une ligne : couleur + motif de soulignement (lisible sans la couleur) */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  font-weight: 450;
+  color: var(--ioi-ink-2);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legendDot {
+  color: var(--ioi-ink-3);
+}
+
+.swatch {
+  display: inline-block;
+  width: 22px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--ioi-mark-red);
+  border-bottom: 2px solid var(--ioi-red);
+}
+
+.swatch[data-side="decharge"] {
+  background: var(--ioi-mark-green);
+  border-bottom: 2px dashed var(--ioi-green);
+}
+
+.empty {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  color: var(--ioi-ink-3);
+}
+
+.side {
+  display: grid;
+  gap: 16px;
+}
+
+/* Score d'enquêteur */
+.score {
+  display: grid;
+  gap: 10px;
+  padding: 20px 22px;
+  border-color: var(--ioi-hero-line);
+  background: var(--ioi-hero-gradient);
+}
+
+.grade {
+  margin: 0;
+  font-family: var(--ioi-ui);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  color: var(--ioi-ink-strong);
+}
+
+.result {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ioi-ink-2);
+}
+
+.message {
+  margin: 4px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--ioi-hero-line);
+  font-size: 0.9375rem;
+  color: var(--ioi-ink);
+}
+
+/* Retour sur le texte libre */
+.feedback {
+  display: grid;
+  gap: 10px;
+  padding: 18px 20px;
+}
+
+.quote {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--ioi-accent);
+  color: var(--ioi-ink-2);
+  overflow-wrap: anywhere;
+}
+
+.feedbackText {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ioi-ink-2);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+.cards[hidden] {
+  display: none;
+}
+
+.cards + .more,
+.more + .cards {
+  margin-top: 18px;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .document {
+    position: static;
+  }
+}

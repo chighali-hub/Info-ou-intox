@@ -1,0 +1,101 @@
+/* Bandeau d'information ou d'alerte : carte à filet, teintée selon le ton. */
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--ioi-rule);
+  border-radius: var(--ioi-radius-md);
+  color: var(--ioi-ink);
+  background-color: var(--ioi-card);
+  background-image: var(--ioi-card-gradient);
+}
+
+.banner[data-tone="alert"] {
+  border-color: var(--ioi-red-line);
+  background: var(--ioi-red-bg);
+  animation: alertIn 520ms var(--ioi-ease) both;
+}
+
+.banner[data-tone="amber"] {
+  border-color: var(--ioi-amber-line);
+  background: var(--ioi-amber-bg);
+}
+
+.banner[data-tone="info"] {
+  border-color: var(--ioi-rule-strong);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--ioi-rule);
+  border-radius: 10px;
+  font-size: 1.05rem;
+  line-height: 1;
+  background: rgba(238, 247, 246, 0.04);
+}
+
+.body {
+  min-width: 0;
+  align-self: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 0.975rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.banner[data-tone="alert"] .title {
+  color: var(--ioi-red);
+  font-size: 1.05rem;
+}
+
+.banner[data-tone="amber"] .title {
+  color: var(--ioi-amber);
+}
+
+.text {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ioi-ink-2);
+}
+
+.text p {
+  margin: 0;
+}
+
+@keyframes alertIn {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner[data-tone="alert"] {
+    animation: none;
+  }
+}

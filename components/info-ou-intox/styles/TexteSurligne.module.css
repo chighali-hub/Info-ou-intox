@@ -1,0 +1,147 @@
+.text {
+  margin: 0;
+  font-family: var(--ioi-suspect);
+  font-size: clamp(0.98rem, 0.94rem + 0.25vw, 1.08rem);
+  line-height: 1.95;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ioi-ink);
+}
+
+.text[data-arabic] {
+  font-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.25rem);
+  line-height: 2.25;
+}
+
+.wrap {
+  position: relative;
+}
+
+/* Surlignage « marqueur » : bords irréguliers et soulignement distinctif
+   (plein pour « à charge », pointillé pour « à décharge » : lisible sans la couleur). */
+.mark {
+  --ioi-mark: var(--ioi-mark-red);
+  padding: 0.12em 0.18em;
+  margin: 0 -0.05em;
+  border-radius: 0.3em;
+  color: inherit;
+  background: linear-gradient(100deg, transparent 0.4%, var(--ioi-mark) 2%, var(--ioi-mark) 97.5%, transparent 99.6%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-decoration: underline 2px solid var(--ioi-red);
+  text-underline-offset: 0.28em;
+  cursor: help;
+  transition: background-color 150ms ease;
+}
+
+.mark[data-side="decharge"] {
+  --ioi-mark: var(--ioi-mark-green);
+  text-decoration: underline 2px dashed var(--ioi-green);
+}
+
+.mark[data-injection] {
+  --ioi-mark: rgba(255, 112, 94, 0.36);
+  text-decoration-style: wavy;
+}
+
+.mark:hover,
+.mark:focus-visible {
+  background-color: rgba(238, 247, 246, 0.07);
+}
+
+/* Infobulle : masquée (mais toujours lue via aria-describedby), visible au survol et au focus */
+.tip {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: max-content;
+  max-width: min(300px, 80vw);
+  padding: 10px 12px;
+  border: 1px solid var(--ioi-rule-strong);
+  border-radius: 12px;
+  background: #0f242b;
+  color: var(--ioi-ink);
+  font-family: var(--ioi-sans);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  white-space: normal;
+  text-align: left;
+  transform: translateX(-50%);
+  box-shadow: var(--ioi-shadow-lift);
+  pointer-events: none;
+}
+
+.tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 7px solid transparent;
+  border-top-color: var(--ioi-rule-strong);
+  transform: translateX(-50%);
+}
+
+.wrap:hover .tip,
+.mark:focus-visible + .tip {
+  display: block;
+}
+
+.tipHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tipSide {
+  color: var(--ioi-red);
+}
+
+.tip[data-side="decharge"] .tipSide {
+  color: var(--ioi-green);
+}
+
+.tipCrit {
+  color: var(--ioi-ink-3);
+}
+
+.tipLabel {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.tipText {
+  display: block;
+  color: var(--ioi-ink-2);
+}
+
+/* Sur petit écran, l'infobulle devient un panneau fixe en bas (jamais coupée par les bords). */
+@media (max-width: 719px) {
+  .tip {
+    position: fixed;
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    transform: none;
+  }
+
+  .tip::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}

@@ -1,0 +1,4 @@
+/* Page de démonstration : le module occupe toute la hauteur de l'écran. */
+.fullHeight {
+  min-height: 100vh;
+}

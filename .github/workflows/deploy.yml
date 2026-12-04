@@ -1,0 +1,162 @@
+# Déploiement continu sur Vercel (production)
+#
+# À chaque push sur la branche main :
+#   1. Contrôle qualité : installation propre, lint, tests (aucun appel à Gemini).
+#   2. Déploiement en production sur Vercel, seulement si l'étape 1 réussit :
+#      vercel pull → vercel build → vercel deploy --prebuilt (méthode recommandée par Vercel).
+#   3. Vérification du site en ligne (page d'accueil + API) et lien affiché dans le résumé du run.
+#
+# Secrets GitHub requis (Settings → Secrets and variables → Actions → Secrets) :
+#   VERCEL_TOKEN       jeton personnel Vercel (Account Settings → Tokens)
+#   VERCEL_ORG_ID      « orgId » du fichier .vercel/project.json créé par `vercel link`
+#   VERCEL_PROJECT_ID  « projectId » du même fichier
+# Variable GitHub facultative (Settings → Secrets and variables → Actions → Variables) :
+#   PRODUCTION_URL     lien public stable du projet (ex. https://info-ou-intox.vercel.app)
+#
+# La clé GEMINI_API_KEY (et GEMINI_MODEL) se configure UNIQUEMENT dans Vercel
+# (Project Settings → Environment Variables → Production), jamais dans ce fichier ni dans GitHub.
+
+name: Déploiement Vercel (production)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # relance manuelle possible depuis l'onglet Actions
+
+# Un seul déploiement de production à la fois ; un push récent n'annule pas un déploiement en cours.
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+# Droits minimaux : le workflow ne fait que lire le dépôt.
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "24"
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  qualite:
+    name: Contrôle qualité (lint et tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Installer les dépendances (lockfile strict)
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests (règles, IA simulée, bascule entre modèles)
+        run: npm test
+
+  deploiement:
+    name: Déploiement en production
+    needs: qualite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Vérifier la présence des secrets Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          missing=0
+          for name in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error title=Secret manquant::Le secret $name n'est pas défini (Settings → Secrets and variables → Actions)."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Installer la CLI Vercel
+        run: npm install --global vercel@latest
+
+      - name: Récupérer la configuration et les variables du projet Vercel
+        run: vercel pull --yes --environment=production --token="${{ secrets.VERCEL_TOKEN }}"
+
+      - name: Construire l'application
+        run: vercel build --prod --token="${{ secrets.VERCEL_TOKEN }}"
+
+      - name: Déployer en production
+        id: deploy
+        run: |
+          url="$(vercel deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}")"
+          url="$(printf '%s' "$url" | tail -n 1 | tr -d '[:space:]')"
+          if [ -z "$url" ]; then
+            echo "::error title=Déploiement::La CLI Vercel n'a renvoyé aucune URL."
+            exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "URL du déploiement : $url"
+
+      - name: Vérifier le site en ligne
+        env:
+          DEPLOY_URL: ${{ steps.deploy.outputs.url }}
+          PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+        run: |
+          target="${PRODUCTION_URL:-$DEPLOY_URL}"
+          target="${target%/}"
+          echo "Vérification de $target"
+
+          # Page d'accueil (le module), avec quelques tentatives le temps que l'alias se propage.
+          status=0
+          for attempt in 1 2 3 4 5; do
+            status="$(curl -s -o /dev/null -w '%{http_code}' "$target/")"
+            [ "$status" = "200" ] && break
+            sleep 6
+          done
+          if [ "$status" = "401" ] || [ "$status" = "403" ]; then
+            echo "::warning title=Site protégé::$target répond $status : la protection des déploiements Vercel est active sur cette URL. Définissez la variable PRODUCTION_URL avec le lien public du projet."
+            exit 0
+          fi
+          if [ "$status" != "200" ]; then
+            echo "::error title=Site injoignable::$target/ répond $status."
+            exit 1
+          fi
+          echo "Page d'accueil : 200"
+
+          # API : une requête invalide doit être refusée proprement (400), sans appeler Gemini.
+          api="$(curl -s -o /dev/null -w '%{http_code}' -X POST "$target/api/analyze" -H 'Content-Type: application/json' -d '{}')"
+          if [ "$api" != "400" ]; then
+            echo "::error title=API::POST /api/analyze avec un corps vide répond $api (attendu : 400)."
+            exit 1
+          fi
+          echo "API /api/analyze : 400 attendu sur une requête invalide"
+
+      - name: Résumé du déploiement
+        if: success()
+        env:
+          DEPLOY_URL: ${{ steps.deploy.outputs.url }}
+          PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+        run: |
+          {
+            echo "## Déploiement réussi"
+            echo ""
+            if [ -n "$PRODUCTION_URL" ]; then
+              echo "- **Lien public (à partager)** : $PRODUCTION_URL"
+            fi
+            echo "- **URL de ce déploiement** : $DEPLOY_URL"
+            echo "- **Commit** : \`${GITHUB_SHA::7}\` sur \`${GITHUB_REF_NAME}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

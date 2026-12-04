@@ -1,0 +1,210 @@
+/* Interrogatoire : cartes de formulaire, légendes numérotées suivies d'un filet (comme le formulaire du projet). */
+
+.head {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  max-width: 920px;
+}
+
+.question {
+  margin: 0;
+  padding: clamp(18px, 2.5vw, 24px);
+  min-width: 0;
+}
+
+.reveal {
+  animation: reveal 420ms var(--ioi-ease) both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Légende : « QUESTION 1 » en accent, intitulé, puis filet jusqu'au bord */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  float: left; /* place la légende dans le flux du cadre */
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+}
+
+.legend + * {
+  clear: both;
+}
+
+.qNumber {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 2px;
+  font-family: var(--ioi-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ioi-accent);
+}
+
+.qNumber::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ioi-rule);
+}
+
+.legendHint {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ioi-ink-3);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.choice,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--ioi-rule);
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  background: rgba(6, 18, 24, 0.35);
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+.choice:hover,
+.check:hover {
+  border-color: var(--ioi-rule-strong);
+  background: rgba(238, 247, 246, 0.03);
+}
+
+.choice[data-checked],
+.check[data-checked] {
+  border-color: var(--ioi-teal);
+  background: var(--ioi-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--ioi-teal);
+}
+
+.radio,
+.checkbox {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ioi-accent);
+  cursor: pointer;
+}
+
+.free {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ioi-rule);
+}
+
+.freeLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ioi-ink-3);
+}
+
+.freeInput {
+  width: 100%;
+  resize: vertical;
+  min-height: 96px;
+  padding: 12px 14px;
+  border: 1px solid var(--ioi-rule-strong);
+  border-radius: var(--ioi-radius);
+  font-family: var(--ioi-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ioi-ink);
+  background: transparent;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.freeInput::placeholder {
+  color: var(--ioi-ink-4);
+}
+
+.freeInput:focus-visible {
+  border-color: var(--ioi-teal);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ioi-ring);
+}
+
+.freeCount {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ioi-ink-3);
+}
+
+.hint {
+  margin: -12px 0 0;
+  font-size: 0.875rem;
+  color: var(--ioi-ink-3);
+}
+
+@media (max-width: 720px) {
+  .choices,
+  .checks {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+
+  .choice,
+  .check,
+  .freeInput {
+    transition: none;
+  }
+}

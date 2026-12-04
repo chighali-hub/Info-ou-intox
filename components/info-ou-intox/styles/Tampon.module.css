@@ -1,0 +1,89 @@
+/* Sceau du verdict : badge net à double filet (style du projet), apparition « frappée ». */
+
+.stamp {
+  --ioi-stamp-color: var(--ioi-red);
+  --ioi-stamp-bg: var(--ioi-red-bg);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 0.55em 1.05em 0.6em;
+  border: 1.5px solid var(--ioi-stamp-color);
+  border-radius: 0.55em;
+  outline: 1px solid var(--ioi-stamp-color);
+  outline-offset: 3px;
+  color: var(--ioi-stamp-color);
+  background: var(--ioi-stamp-bg);
+  font-family: var(--ioi-mono);
+  text-align: center;
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+  animation: stampIn 560ms cubic-bezier(0.2, 0.9, 0.25, 1.15) var(--ioi-stamp-delay, 0ms) both;
+}
+
+.stamp[data-tone="green"] {
+  --ioi-stamp-color: var(--ioi-green);
+  --ioi-stamp-bg: var(--ioi-green-bg);
+}
+
+.stamp[data-tone="amber"] {
+  --ioi-stamp-color: var(--ioi-amber);
+  --ioi-stamp-bg: var(--ioi-amber-bg);
+}
+
+.stamp[data-tone="ink"] {
+  --ioi-stamp-color: var(--ioi-ink-2);
+  --ioi-stamp-bg: rgba(238, 247, 246, 0.04);
+}
+
+.text {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  font-family: var(--ioi-sans);
+  font-weight: 500;
+  font-size: 0.5em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ioi-ink-2);
+}
+
+.stamp[data-size="sm"] {
+  font-size: 0.8rem;
+}
+
+.stamp[data-size="md"] {
+  font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.4rem);
+}
+
+.stamp[data-size="lg"] {
+  font-size: clamp(1.3rem, 0.85rem + 2.2vw, 2.4rem);
+}
+
+@keyframes stampIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  75% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
+}

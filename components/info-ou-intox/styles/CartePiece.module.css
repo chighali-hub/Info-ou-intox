@@ -1,0 +1,216 @@
+/* Carte d'indice : carte sombre à filet (comme les cartes du projet), qui se retourne à son apparition. */
+
+.card {
+  list-style: none;
+  perspective: 1200px;
+}
+
+.inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: flipIn 760ms var(--ioi-ease) var(--ioi-card-delay, 0ms) both;
+}
+
+@keyframes flipIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) rotateY(180deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.front,
+.back {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: var(--ioi-radius-md);
+}
+
+.front {
+  --ioi-side: var(--ioi-red);
+  --ioi-side-bg: var(--ioi-red-bg);
+  --ioi-side-line: var(--ioi-red-line);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px 20px 6px;
+  border: 1px solid var(--ioi-rule);
+  background-color: var(--ioi-card);
+  background-image:
+    linear-gradient(to right, var(--ioi-side) 0 3px, transparent 3px),
+    var(--ioi-card-gradient);
+  overflow: hidden;
+}
+
+.front[data-side="decharge"] {
+  --ioi-side: var(--ioi-green);
+  --ioi-side-bg: var(--ioi-green-bg);
+  --ioi-side-line: var(--ioi-green-line);
+}
+
+/* Indice neutre (ni pour ni contre) */
+.front[data-side="neutre"] {
+  --ioi-side: var(--ioi-ink-4);
+  --ioi-side-bg: rgba(238, 247, 246, 0.05);
+  --ioi-side-line: var(--ioi-rule-strong);
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--ioi-hero-line);
+  background: var(--ioi-hero-gradient);
+  transform: rotateY(180deg);
+  color: var(--ioi-accent);
+}
+
+.backLabel {
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.backId {
+  font-size: 1.8rem;
+  letter-spacing: 0.1em;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* Badge à pastille : contre / en faveur de l'information */
+.side {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px;
+  border: 1px solid var(--ioi-side-line);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ioi-side);
+  background: var(--ioi-side-bg);
+}
+
+.side::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ioi-ink-3);
+}
+
+.stars {
+  margin-left: 4px;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--ioi-amber);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+
+.finding {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ioi-ink-3);
+}
+
+.excerpt {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--ioi-rule);
+  border-left: 2px solid var(--ioi-side);
+  border-radius: 8px;
+  font-family: var(--ioi-suspect);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ioi-ink-2);
+  background: rgba(6, 18, 24, 0.45);
+  overflow-wrap: anywhere;
+}
+
+.excerptText[data-arabic] {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding: 12px 0 8px;
+  border-top: 1px solid var(--ioi-rule);
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge[data-tone="found"] {
+  color: var(--ioi-on-light);
+  background: var(--ioi-green);
+}
+
+.badge[data-tone="missed"] {
+  color: var(--ioi-red);
+  border: 1px solid var(--ioi-red-line);
+}
+
+.badge[data-tone="false"] {
+  color: var(--ioi-amber);
+  border: 1px dashed var(--ioi-amber-line);
+}
+
+.badge[data-tone="expert"] {
+  color: var(--ioi-ink-2);
+  border: 1px solid var(--ioi-rule);
+  background: rgba(238, 247, 246, 0.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    animation: none;
+  }
+}

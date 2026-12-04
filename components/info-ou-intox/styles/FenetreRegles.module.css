@@ -1,0 +1,97 @@
+/* Fenêtre « Revoir les règles » (<dialog> modal). */
+
+.dialog {
+  width: min(1040px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ioi-rule-strong);
+  border-radius: var(--ioi-radius-xl);
+  color: var(--ioi-ink);
+  background: var(--ioi-card);
+  box-shadow: 0 2px 4px rgba(2, 4, 8, 0.9), 0 32px 64px -18px #020408;
+  font-family: var(--ioi-sans);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgba(2, 8, 12, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.dialog[open] {
+  animation: dialogIn 260ms var(--ioi-ease) both;
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.frame {
+  display: grid;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(14px, 3vw, 28px);
+  border-bottom: 1px solid var(--ioi-rule);
+  background: rgba(12, 28, 34, 0.94);
+  backdrop-filter: blur(6px);
+}
+
+.barTitle {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 550;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ioi-accent);
+}
+
+.body {
+  padding: clamp(20px, 4vw, 44px) clamp(16px, 4vw, 44px);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 16px clamp(16px, 4vw, 44px) 22px;
+  border-top: 1px solid var(--ioi-rule);
+  background: var(--ioi-paper-deep);
+}
+
+.footNote {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ioi-ink-3);
+}
+
+@media (max-width: 520px) {
+  .foot > button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    animation: none;
+  }
+}
