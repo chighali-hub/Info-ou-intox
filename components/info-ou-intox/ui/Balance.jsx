@@ -56,7 +56,7 @@ export default function Balance({ score, angle, uncertain = false }) {
     <figure className={s.figure}>
       <svg
         className={s.svg}
-        viewBox="0 0 420 300"
+        viewBox="-10 0 440 300"
         role="img"
         aria-labelledby={`${titleId} ${descId}`}
         data-uncertain={uncertain || undefined}

@@ -53,6 +53,21 @@
   color: var(--ioi-ink-3);
 }
 
+/* Bouton de départ en haut de page (visible sans défiler) */
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 10px;
+}
+
+.heroHint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ioi-ink-3);
+}
+
 .heroLead strong {
   color: var(--ioi-ink);
 }
@@ -469,7 +484,8 @@
   margin: 0;
 }
 
-.closing .cta {
+.closing .cta,
+.heroActions .cta {
   min-height: 54px;
   padding: 0 28px;
   border-radius: 100px;
@@ -527,7 +543,8 @@
     gap: 2px;
   }
 
-  .closing .cta {
+  .closing .cta,
+  .heroActions .cta {
     width: 100%;
   }
 }

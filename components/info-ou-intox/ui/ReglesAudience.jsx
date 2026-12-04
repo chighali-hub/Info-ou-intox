@@ -6,6 +6,7 @@
  * Props :
  *  - titleId    : id du titre principal (pour aria-labelledby)
  *  - titleProps : attributs supplémentaires du titre (focus de l'écran…)
+ *  - heroAction : contenu facultatif affiché sous l'introduction (bouton de départ de l'écran d'arrivée)
  */
 import { useId } from "react";
 import Tampon from "./Tampon";
@@ -157,7 +158,7 @@ function BlockHead({ n, id, children }) {
   );
 }
 
-export default function ReglesAudience({ titleId, titleProps = {} }) {
+export default function ReglesAudience({ titleId, titleProps = {}, heroAction = null }) {
   const id = useId();
 
   return (
@@ -170,6 +171,7 @@ export default function ReglesAudience({ titleId, titleProps = {} }) {
         <p className={s.heroLead}>
           Ici, chaque information est jugée comme lors d&apos;une audience. <strong>Vous êtes l&apos;enquêteur.</strong>
         </p>
+        {heroAction}
       </header>
 
       {/* Bloc 1 — Les personnages */}

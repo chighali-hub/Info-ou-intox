@@ -1,7 +1,10 @@
 /**
  * Écran 2 — Ouverture du dossier
- * Le dossier s'ouvre (le panneau de couverture s'efface), le sceau « CONFIDENTIEL »
- * apparaît, et le texte du suspect est présenté comme sa déposition.
+ * Animation d'ouverture : un dossier fermé apparaît, sa couverture bascule vers l'avant,
+ * la feuille de la déposition sort du dossier, puis le contenu du dossier s'affiche
+ * (sceau « CONFIDENTIEL », mentions de l'affaire, déposition du suspect).
+ * L'animation est purement décorative (aria-hidden) et désactivée si l'utilisateur
+ * préfère réduire les animations.
  */
 import { useId } from "react";
 import Tampon from "../ui/Tampon";
@@ -23,7 +26,7 @@ export default function OuvertureDossier({ caseInfo, onStart, onBack }) {
 
           <article className={s.document}>
             <div className={s.stampSlot}>
-              <Tampon text="Confidentiel" tone="red" size="md" rotate={8} delay={900} decorative />
+              <Tampon text="Confidentiel" tone="red" size="md" rotate={8} delay={2350} decorative />
             </div>
 
             <header className={s.docHead}>
@@ -55,9 +58,27 @@ export default function OuvertureDossier({ caseInfo, onStart, onBack }) {
             </div>
           </article>
 
-          <div className={s.cover} aria-hidden="true">
-            <span className={s.coverLabel}>Dossier d&apos;enquête</span>
-            <span className={s.coverNumber}>N° {caseInfo.number}</span>
+          <div className={s.opening} aria-hidden="true">
+            <div className={s.scene}>
+              <div className={s.fBack}>
+                <span className={s.fTab}>N° {caseInfo.number}</span>
+              </div>
+              <div className={s.fPaper}>
+                <span className={s.fPaperTitle}>Déposition du suspect</span>
+                <span className={s.fLine} />
+                <span className={s.fLine} />
+                <span className={s.fLine} />
+                <span className={s.fLine} />
+              </div>
+              <div className={s.fFront}>
+                <div className={s.fOuter}>
+                  <span className={s.fLabel}>Dossier d&apos;enquête</span>
+                  <span className={s.fNumber}>Affaire n° {caseInfo.number}</span>
+                  <span className={s.fSeal}>Confidentiel</span>
+                </div>
+                <div className={s.fInner} />
+              </div>
+            </div>
           </div>
         </div>
       </div>

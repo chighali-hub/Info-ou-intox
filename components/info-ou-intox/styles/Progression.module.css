@@ -1,6 +1,7 @@
 /* Progression du parcours : pilules à filet, l'étape en cours est pleine (comme les filtres du projet). */
 
 .nav {
+  position: relative; /* contient les libellés masqués (position absolue) dans la zone défilante */
   padding: 4px 0 16px;
   overflow-x: auto;
   scrollbar-width: none;
